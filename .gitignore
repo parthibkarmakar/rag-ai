@@ -1,0 +1,92 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python virtual environments
+.venv/
+**/venv/
+**/venv314/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node dependencies
+node_modules/
+
+# ChromaDB
+**/chroma_db/
+
+# Uploaded documents
+**/uploads/
+
+# Build files
+dist/
+build/
+
+# =========================
+# Python virtual environments
+# =========================
+.venv/
+venv/
+venv314/
+backend/venv/
+backend/venv314/
+
+# =========================
+# Environment variables / secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Python cache files
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# ChromaDB vector database
+# =========================
+chroma_db/
+backend/chroma_db/
+
+# =========================
+# Uploaded documents
+# =========================
+uploads/
+backend/uploads/
+
+# =========================
+# IDE settings
+# =========================
+.vscode/
+
+# =========================
+# Node dependencies
+# =========================
+node_modules/
+
+# =========================
+# Build files
+# =========================
+dist/
+build/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
