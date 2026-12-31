@@ -1,6 +1,9 @@
 
 from pydantic import BaseModel
 from app.rag_chain import generate_answer
+from app.document_loader import load_document
+from app.text_splitter import split_text
+from app.vector_store import add_documents_to_vector_store
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -59,13 +62,40 @@ async def upload_document(file: UploadFile = File(...)):
 
     file_path = os.path.join(UPLOAD_DIR, file.filename)
 
-    with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
+    try:
+        # Step 1: Save uploaded document
+        with open(file_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
 
-    return {
-        "message": "Document uploaded successfully!",
-        "filename": file.filename
-    }
+        # Step 2: Extract document text
+        text = load_document(file_path)
+
+        if not text.strip():
+            raise ValueError("No readable text found in document.")
+
+        # Step 3: Split text into chunks
+        chunks = split_text(text)
+
+        if not chunks:
+            raise ValueError("Document could not be split into chunks.")
+
+        # Step 4: Generate embeddings and store in ChromaDB
+        total_chunks = add_documents_to_vector_store(
+            chunks,
+            file.filename
+        )
+
+        return {
+            "message": "Document processed and uploaded successfully!",
+            "filename": file.filename,
+            "total_chunks": total_chunks
+        }
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Document processing failed: {str(e)}"
+        )
 
 class ChatRequest(BaseModel):
     question: str
